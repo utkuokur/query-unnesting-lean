@@ -1,0 +1,10 @@
+name = "QueryRewrite"
+defaultTargets = ["QueryRewrite"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "QueryRewrite"
