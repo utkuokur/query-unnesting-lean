@@ -13,7 +13,7 @@ Rows are arbitrary types, so the results hold for every schema.
 
 | File | Statement | Kind |
 |---|---|---|
-| `Unnesting.lean` | `djoin_eq_unnest`: `T ⋈ᵈ Q ≡ T ⋈_{k(T)=D} (D ⋈ᵈ Q)` with `D = DISTINCT Π_k(T)` | proof, all inputs |
+| `Main.lean` | `djoin_eq_unnest`: `T ⋈ᵈ Q ≡ T ⋈_{k(T)=D} (D ⋈ᵈ Q)` with `D = DISTINCT Π_k(T)` | proof, all inputs |
 | `PushDown.lean` | `djoin_const`: independent subquery, `D ⋈ᵈ Q = D × Q` | proof, all inputs |
 | `PushDown.lean` | `djoin_select`: `D ⋈ᵈ σ_p(Q) = σ_p(D ⋈ᵈ Q)` | proof, all inputs |
 | `PushDown.lean` | `djoin_project`: `D ⋈ᵈ Π_f(Q) = Π_{D,f}(D ⋈ᵈ Q)` | proof, all inputs |
