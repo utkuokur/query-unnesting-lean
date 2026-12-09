@@ -42,6 +42,6 @@ theorem djoin_project (D : Table κ) (Q : κ → Table β) (f : κ → β → γ
   rw [map_bind]
   apply Multiset.bind_congr
   intro d _
-  simp [map_map, Function.comp_def]
+  simp only [map_map, Function.comp_apply]
 
 end QueryRewrite

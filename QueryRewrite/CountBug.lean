@@ -48,8 +48,13 @@ def countUnnestOuter (T : Table α) (k : α → κ) (S : Table σ) (key : σ →
 the row with count `0`; the inner-join rewrite returns no row at all. -/
 theorem countUnnestInner_wrong :
     countSubquery ({1} : Table ℕ) id (0 : Table ℕ) id ≠
-      countUnnestInner ({1} : Table ℕ) id (0 : Table ℕ) id := by
-  decide
+    countUnnestInner ({1} : Table ℕ) id (0 : Table ℕ) id := by
+  have hL : countSubquery ({1} : Table ℕ) id (0 : Table ℕ) id = {(1, 0)} := by
+    simp [countSubquery, djoin]
+  have hR : countUnnestInner ({1} : Table ℕ) id (0 : Table ℕ) id = 0 := by
+    simp [countUnnestInner, countPerKey, join, project, distinct]
+  rw [hL, hR]
+  exact Multiset.singleton_ne_zero _
 
 /-- **The fix is correct.** With a left outer join and `COALESCE(count, 0)`, the unnested
 query returns exactly the result of the correlated query, for all tables. -/
@@ -70,6 +75,6 @@ theorem countSubquery_eq_outer (T : Table α) (k : α → κ) (S : Table σ) (ke
       rw [filter_eq_nil]
       intro s hs hks
       exact h (mem_map.mpr ⟨s, hs, hks⟩)
-    simp [h, h0]
+    simp only [h0, card_zero, map_singleton, h, ↓reduceIte, Multiset.map_zero]
 
 end QueryRewrite

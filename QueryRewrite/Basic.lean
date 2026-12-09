@@ -1,5 +1,4 @@
 import Mathlib.Data.Multiset.Bind
-import Mathlib.Data.Multiset.Dedup
 
 /-!
 # A bag semantics for relational queries

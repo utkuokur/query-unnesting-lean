@@ -61,6 +61,6 @@ theorem djoin_eq_unnest [DecidableEq κ] (T : Table α) (k : α → κ) (Q : κ 
   rw [filter_bind]
   simp only [filter_map_pair]
   rw [bind_ite_eq_of_nodup (nodup_dedup _) (mem_dedup.mpr (mem_map_of_mem k ht))]
-  simp [map_map, Function.comp_def]
+  simp only [map_map, Function.comp_apply]
 
 end QueryRewrite
